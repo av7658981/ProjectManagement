@@ -1,6 +1,8 @@
 from fastapi import APIRouter
 from Models import Note
 from Service import NotesService
+from DTOs.ModelIn.NoteIn import NoteIn
+
 router = APIRouter()
 
 
@@ -15,7 +17,7 @@ def getNoteById(id:int):
 
 
 @router.post("/notes")
-def insertNote(note: Note.Note):
+def insertNote(note:NoteIn):
     NotesService.insertNote(note)
     return {"message": "Note inserted successfully"}
 

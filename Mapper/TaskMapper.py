@@ -1,8 +1,8 @@
 from datetime import date
 
 from Models.Task import Task
-from DTO.ModelIn import TaskIn
-from DTO.ModelOut import TaskOut
+from DTOs.ModelIn import TaskIn
+from DTOs.ModelOut import TaskOut
 
 
 def to_model(dto: TaskIn, id: int) -> Task:

@@ -1,8 +1,8 @@
 from datetime import datetime
 
 from Models.Note import Note
-from DTO.ModelIn import NoteIn
-from DTO.ModelOut import NoteOut
+from DTOs.ModelIn import NoteIn
+from DTOs.ModelOut import NoteOut
 
 
 def to_model(dto: NoteIn, id: int) -> Note:

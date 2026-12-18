@@ -31,10 +31,12 @@ per={
         {"path": "/tasks/status", "method": "PUT"},
         {"path": "/notes", "method": "GET"},
         {"path":"/report/","method":"ALL"},
+        {"path":"/users/exist","method":"ALL"}
 
     ],
     "viewer":[
         {"path":"/projects","method":"GET"},
         {"path":"/tasks","method":"GET"},
         {"path":"/report/","method":"ALL"},
+        {"path":"/users/exist","method":"ALL"}
     ] }

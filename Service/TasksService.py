@@ -1,16 +1,18 @@
 from Repository import Tasks,GetCertainTask
 from Models import Task
+from  Mapper.TaskMapper import to_out,to_out_list
+from DTOs.ModelIn import TaskIn
 
 
 def getAllTasks():
-    return Tasks.getAllTasks()
+    return to_out_list(Tasks.getAllTasks())
 
 
 def getTaskById(id:int):
-    return Tasks.getTaskById(id)
+    return to_out(Tasks.getTaskById(id))
 
 
-def insertTask(task: Task.Task):
+def insertTask(task: TaskIn.TaskIn):
     Tasks.insertTask(task)
 
 def updateTask(task: Task.Task):
@@ -28,28 +30,28 @@ def deleteTask(task: Task.Task):
     Tasks.deleteTask(task)
 
 def getTasksSorting(p:str,kind:str):
-    return GetCertainTask.getTasksSorting(p,kind)
+    return  to_out_list(GetCertainTask.getTasksSorting(p,kind))
 
 
 def getTasksByDeadLine(deadLine:str):
-    return GetCertainTask.getTasksByDeadLine(deadLine)
+    return  to_out_list(GetCertainTask.getTasksByDeadLine(deadLine))
 
 
-def getTasksByProjectId(projectId:str):
-    return GetCertainTask.getTasksByProjectId(projectId)
+def getTasksByProjectId(projectId:int):
+    return  to_out_list(GetCertainTask.getTasksByProjectId(projectId))
 
 
-def getTasksByTaskOwnerId(ownerId:str):
-    return GetCertainTask.getTasksByTaskOwnerId(ownerId)
+def getTasksByTaskOwnerId(ownerId:int):
+    return to_out_list(GetCertainTask.getTasksByTaskOwnerId(ownerId))
 
 
 def getTasksByPriority(priority:str):
-    return GetCertainTask.getTasksByPriority(priority)
+    return to_out_list(GetCertainTask.getTasksByPriority(priority))
 
 
 def getTasksByTitle(title:str):
-    return GetCertainTask.getTasksByTitle(title)
+    return to_out_list(GetCertainTask.getTasksByTitle(title))
 
 
 def getTasksByStatus(status:str):
-    return GetCertainTask.getTasksByStatus(status)
+    return to_out_list(GetCertainTask.getTasksByStatus(status))

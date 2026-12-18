@@ -1,6 +1,6 @@
 from Repository import Notes
 from Models import Note
-from Mapper.NoteMapper import to_model,to_out,to_out_list
+from Mapper.NoteMapper import to_out,to_out_list
 from DTOs.ModelIn import NoteIn
 
 

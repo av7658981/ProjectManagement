@@ -1,26 +1,31 @@
 from Models import User
 from Repository import Users,Login
 from fastapi import Response
+from Mapper.UserMapper import to_out,to_out_list
+from DTOs.ModelIn.UserIn import UserIn,UserInConnection
+import bcrypt
 
 
 #users
 def getAllUsers():
-    return Users.getAllUsers()
-
-def existUser(user:dict):
-    return Users.existUser(user)
+    return to_out_list(Users.getAllUsers())
 
 
-def login(response:Response,user:dict):
+def existUser(username:str):
+    return Users.existUser(username)
+
+
+def login(response:Response,user:UserInConnection):
     return Login.login(response,user)
 
 
 
 def getUserById(id:int):
-    return Users.getUserById(id)
+    return to_out(Users.getUserById(id))
 
 
-def insertUser(user: User.User):
+def insertUser(user: UserIn):
+    user.password = bcrypt.hashpw(user.password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
     Users.insertUser(user)
 
 def updateUser(user: User.User):

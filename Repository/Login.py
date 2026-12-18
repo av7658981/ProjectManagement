@@ -6,16 +6,17 @@ from fastapi import APIRouter,Response, Request
 from datetime import timedelta, datetime
 import jwt
 import logging
+from DTOs.ModelIn.UserIn import UserIn,UserInConnection
 
 
 logging.basicConfig(filename='Error.logging', level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-def login(response:Response,user:dict):
+def login(response:Response,user:UserInConnection):
     correntUser=None
     with pyodbc.connect(conn_str) as conn:
         with conn.cursor() as cursor:
-            cursor.execute("SELECT * FROM Users WHERE username = ?", (user["username"],))
+            cursor.execute("SELECT * FROM Users WHERE username = ?", (user.username,))
             for row in cursor.fetchall():
                 correntUser = (User(id=row.Id, name=row.name, username=row.username, password=row.password, permit=row.permit))
             if correntUser == None:
@@ -24,7 +25,7 @@ def login(response:Response,user:dict):
                 return {"message": "Loging failed"}
     cursor.close()
     conn.close()
-    if bcrypt.checkpw(user["password"].encode('utf-8'), correntUser.password.encode('utf-8')):
+    if bcrypt.checkpw(user.password.encode('utf-8'), correntUser.password.encode('utf-8')):
         user_data = {'id': correntUser.id ,"permit":correntUser.permit}
         expire_delta = timedelta(minutes=60)
         token = create_token(data=user_data, expires_delta=expire_delta)

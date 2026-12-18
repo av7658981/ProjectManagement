@@ -53,6 +53,7 @@ def updateNote(note:Note):
     conn.close()
 
 
+
 def deleteNote(note:Note):
     with pyodbc.connect(conn_str) as conn:
         with conn.cursor() as cursor:

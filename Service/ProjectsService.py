@@ -1,16 +1,18 @@
 from Repository import Projects
 from Models import Project
+from Mapper.ProjectMapper import to_out_list,to_out
+from DTOs.ModelIn import ProjectIn
 
 
 
 def getAllProjects():
-    return Projects.getAllProjects()
+    return to_out_list(Projects.getAllProjects())
 
 
 def getProjectById(id:int):
-    return Projects.getProjectById(id)
+    return to_out(Projects.getProjectById(id))
 
-def insertProject(project: Project.Project):
+def insertProject(project: ProjectIn.ProjectIn):
     Projects.insertProject(project)
 
 

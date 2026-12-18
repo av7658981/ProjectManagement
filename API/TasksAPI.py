@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from Models import Task
 from Service import TasksService
+from DTOs.ModelIn.TaskIn import TaskIn
 
 
 router = APIRouter()
@@ -20,7 +21,7 @@ def getTaskById(id:int):
 
 
 @router.post("/tasks")
-def insertTask(task: Task.Task):
+def insertTask(task: TaskIn):
     TasksService.insertTask(task)
     return {"message": "Task inserted successfully"}
 
@@ -58,12 +59,12 @@ def getTasksByDeadLine(deadLine:str):
 
 
 @router.get("/tasks/{projectId}")
-def getTasksByProjectId(projectId:str):
+def getTasksByProjectId(projectId:int):
     return TasksService.getTasksByProjectId(projectId)
 
 
 @router.get("/tasks/{ownerId}")
-def getTasksByTaskOwnerId(ownerId:str):
+def getTasksByTaskOwnerId(ownerId:int):
     return TasksService.getTasksByTaskOwnerId(ownerId)
 
 

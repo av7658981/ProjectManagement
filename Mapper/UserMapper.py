@@ -1,6 +1,6 @@
 from Models.User import User
-from DTO.ModelIn import UserIn
-from DTO.ModelOut import UserOut
+from DTOs.ModelIn import UserIn
+from DTOs.ModelOut import UserOut
 
 
 def to_model(dto: UserIn) -> User:

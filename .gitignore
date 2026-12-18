@@ -15,4 +15,4 @@ Error.logging
 *.log
 
 # Secrets
-envgironment.py
+environment.py

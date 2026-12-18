@@ -7,4 +7,3 @@ class ProjectIn(BaseModel):
     title: str
     managerId: int
     description: str
-    status: Literal["open", "completed"] = "open"

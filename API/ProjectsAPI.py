@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from Models import Project
 from Service import ProjectsService
+from DTOs.ModelIn.ProjectIn import ProjectIn
 
 router = APIRouter()
 
@@ -16,7 +17,7 @@ def getProjectById(id:int):
     return ProjectsService.getProjectById(id)
 
 @router.post("/projects")
-def insertProject(project: Project.Project):
+def insertProject(project: ProjectIn):
     ProjectsService.insertProject(project)
     return {"message": "Project inserted successfully"}
 

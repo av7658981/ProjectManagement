@@ -1,8 +1,8 @@
 from datetime import date
 
 from Models.Project import Project
-from DTO.ModelIn import ProjectIn
-from DTO.ModelOut import ProjectOut
+from DTOs.ModelIn import ProjectIn
+from DTOs.ModelOut import ProjectOut
 
 
 def to_model(dto: ProjectIn, id: int) -> Project:

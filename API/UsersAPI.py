@@ -1,6 +1,7 @@
 from fastapi import APIRouter,Response, Request
 from Models import User
 from Service import UsersService
+from DTOs.ModelIn.UserIn import UserIn,UserInConnection
 router = APIRouter()
 
 
@@ -10,12 +11,12 @@ def getAllUsers():
     return UsersService.getAllUsers()
 
 @router.get("/users/exist")
-def existUser(user:dict):
-    return UsersService.existUser(user)
+def existUser(username:str):
+    return UsersService.existUser(username)
 
 
 @router.get("/login")
-def login(request:Request,response:Response,user:dict):
+def login(request:Request,response:Response,user:UserInConnection):
     return UsersService.login(response,user)
 
 
@@ -26,7 +27,7 @@ def getUserById(id:int):
 
 
 @router.post("/users")
-def insertUser(user: User.User):
+def insertUser(user: UserIn):
     UsersService.insertUser(user)
     return {"message": "User inserted successfully"}
 

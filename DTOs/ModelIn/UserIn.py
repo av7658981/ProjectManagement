@@ -9,3 +9,8 @@ class UserIn(BaseModel):
     username: str
     password: str
     permit: Literal["admin", "developer", "viewer"]
+
+
+class UserInConnection(BaseModel):
+    username: str
+    password: str
