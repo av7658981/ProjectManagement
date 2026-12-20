@@ -51,23 +51,20 @@ def updateTask(task:Task):
     cursor.close()
     conn.close()
 
-def updateTaskStatus(task:Task):
-    #שינוי סטטוס לסטטוס שניתן(הושלם והחזרה לתיקון –רק למנהל)
-    if task.status!="open"  or task.status!="inTreatment" or task.status!="awaiting":
-        print("צריך הרשאה")
+def updateTaskStatus(taskId:int,status:str):
     with pyodbc.connect(conn_str) as conn:
         with conn.cursor() as cursor:
-            cursor.execute("Update Tasks set status=? where id=?", (task.status, task.id))
+            cursor.execute("Update Tasks set status=? where id=?", (status, taskId))
             conn.commit()
             cursor.execute("SELECT * FROM Tasks")
     cursor.close()
     conn.close()
 
 
-def updateTaskOnerId(task:Task):
+def updateTaskOwnerId(taskId:int,taskOwnerId):
     with pyodbc.connect(conn_str) as conn:
         with conn.cursor() as cursor:
-            cursor.execute("Update Tasks set taskOwnerId=? where id=?", (task.taskOwnerId, task.id))
+            cursor.execute("Update Tasks set taskOwnerId=? where id=?", (taskOwnerId, taskId))
             conn.commit()
             cursor.execute("SELECT * FROM Tasks")
     cursor.close()

@@ -10,8 +10,12 @@ def to_model(dto: ProjectIn, id: int) -> Project:
 
 
 def to_out(model: Project) -> ProjectOut:
+    if model==[]:
+        return model
     return ProjectOut.model_validate(model)
 
 
 def to_out_list(models: list[Project]) -> list[ProjectOut]:
+    if models==[]:
+        return models
     return [to_out(m) for m in models]

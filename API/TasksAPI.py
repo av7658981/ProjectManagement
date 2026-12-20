@@ -1,7 +1,8 @@
-from fastapi import APIRouter
+from fastapi import APIRouter,Depends,Body
 from Models import Task
 from Service import TasksService
 from DTOs.ModelIn.TaskIn import TaskIn
+from API.Middlewares.Authority import autho
 
 
 router = APIRouter()
@@ -11,73 +12,73 @@ router = APIRouter()
 
 #tasks
 @router.get("/tasks")
-def getAllTasks():
+def getAllTasks(currentUser=Depends(autho(3))):
     return TasksService.getAllTasks()
 
 
 @router.get("/tasks/{id}")
-def getTaskById(id:int):
+def getTaskById(id:int,currentUser=Depends(autho(3))):
     return TasksService.getTaskById(id)
 
 
 @router.post("/tasks")
-def insertTask(task: TaskIn):
+def insertTask(task: TaskIn,currentUser=Depends(autho(1))):
     TasksService.insertTask(task)
     return {"message": "Task inserted successfully"}
 
 
 @router.put("/tasks")
-def updateTask(task: Task.Task):
+def updateTask(task: Task.Task,currentUser=Depends(autho(1))):
     TasksService.updateTask(task)
     return {"message": "Task updated successfully"}
 
 @router.put("/tasks/status")
-def updateTaskStatus(task: Task.Task):
-    TasksService.updateTaskStatus(task)
+def updateTaskStatus(taskId:int=Body(...),status:str=Body(...),currentUser=Depends(autho(2))):
+    TasksService.updateTaskStatus(taskId,status,currentUser)
     return {"message": "Task status updated successfully"}
 
 
-@router.put("/tasks/taskOnerId")
-def updateTaskOnerId(task: Task.Task):
-    TasksService.updateTaskOnerId(task)
+@router.put("/tasks/taskOwnerId")
+def updateTaskOwnerId(taskId:int=Body(...),taskOwnerId:int=Body(...),currentUser=Depends(autho(2))):
+    TasksService.updateTaskOwnerId(taskId,taskOwnerId,currentUser)
     return {"message": "Task status updated successfully"}
 
 
 @router.delete("/tasks")
-def deleteTask(task: Task.Task):
+def deleteTask(task: Task.Task,currentUser=Depends(autho(1))):
     TasksService.deleteTask(task)
     return {"message": "Task deleted successfully"}
 
 @router.get("/tasks/TasksSorting/{p}/{kind}")
-def getTasksSorting(p:str,kind:str):
+def getTasksSorting(p:str,kind:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksSorting(p,kind)
 
 
 @router.get("/tasks/{deadLine}")
-def getTasksByDeadLine(deadLine:str):
+def getTasksByDeadLine(deadLine:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByDeadLine(deadLine)
 
 
 @router.get("/tasks/{projectId}")
-def getTasksByProjectId(projectId:int):
+def getTasksByProjectId(projectId:int,currentUser=Depends(autho(3))):
     return TasksService.getTasksByProjectId(projectId)
 
 
 @router.get("/tasks/{ownerId}")
-def getTasksByTaskOwnerId(ownerId:int):
+def getTasksByTaskOwnerId(ownerId:int,currentUser=Depends(autho(3))):
     return TasksService.getTasksByTaskOwnerId(ownerId)
 
 
 @router.get("/tasks/{priority}")
-def getTasksByPriority(priority:str):
+def getTasksByPriority(priority:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByPriority(priority)
 
 
 @router.get("/tasks/{title}")
-def getTasksByTitle(title:str):
+def getTasksByTitle(title:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByTitle(title)
 
 
 @router.get("/tasks/{status}")
-def getTasksByStatus(status:str):
+def getTasksByStatus(status:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByStatus(status)

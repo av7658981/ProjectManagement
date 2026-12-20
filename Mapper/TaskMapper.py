@@ -10,8 +10,12 @@ def to_model(dto: TaskIn, id: int) -> Task:
 
 
 def to_out(model: Task) -> TaskOut:
+    if model==[]:
+        return model
     return TaskOut.model_validate(model)
 
 
 def to_out_list(models: list[Task]) -> list[TaskOut]:
+    if models==[]:
+        return models
     return [to_out(m) for m in models]

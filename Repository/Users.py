@@ -23,8 +23,7 @@ def getUserById(id:int):
         with conn.cursor() as cursor:
             cursor.execute("SELECT * FROM Users WHERE id = ?", (int(id),))
             for row in cursor.fetchall():
-                user=(
-                    User(id=row.Id, name=row.name, username=row.username, password=row.password, permit=row.permit))
+                user=(User(id=row.Id, name=row.name, username=row.username, password=row.password, permit=row.permit))
     cursor.close()
     conn.close()
     return user

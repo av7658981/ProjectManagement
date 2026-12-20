@@ -10,8 +10,12 @@ def to_model(dto: NoteIn, id: int) -> Note:
 
 
 def to_out(model: Note) -> NoteOut:
+    if model==[]:
+        return model
     return NoteOut.model_validate(model)
 
 
 def to_out_list(models: list[Note]) -> list[NoteOut]:
+    if models==[]:
+        return models
     return [to_out(m) for m in models]

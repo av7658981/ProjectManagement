@@ -1,4 +1,6 @@
-from Repository import Notes
+from Models.CurrenrUser import CurrentUser
+from Models.MyError import AccessError
+from Repository import Notes,Tasks
 from Models import Note
 from Mapper.NoteMapper import to_out,to_out_list
 from DTOs.ModelIn import NoteIn
@@ -20,5 +22,8 @@ def updateNote(note: Note.Note):
     Notes.updateNote(note)
 
 
-def deleteNote(note: Note.Note):
+def deleteNote(note: Note.Note,currentUser:CurrentUser):
+    if currentUser.permit!="admin":
+        if Tasks.getTaskById((note.taskId)).taskOwnerId!=currentUser.id:
+            return AccessError
     Notes.deleteNote(note)

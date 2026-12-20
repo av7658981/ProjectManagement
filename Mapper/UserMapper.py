@@ -8,8 +8,12 @@ def to_model(dto: UserIn) -> User:
 
 
 def to_out(model: User) -> UserOut:
+    if model==[]:
+        return model
     return UserOut.model_validate(model)
 
 
 def to_out_list(models: list[User]) -> list[UserOut]:
+    if models==[]:
+        return models
     return [to_out(m) for m in models]

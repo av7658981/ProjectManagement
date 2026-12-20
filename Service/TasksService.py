@@ -1,3 +1,5 @@
+from Models.CurrenrUser import CurrentUser
+from Models.MyError import AccessError
 from Repository import Tasks,GetCertainTask
 from Models import Task
 from  Mapper.TaskMapper import to_out,to_out_list
@@ -18,12 +20,19 @@ def insertTask(task: TaskIn.TaskIn):
 def updateTask(task: Task.Task):
     Tasks.updateTask(task)
 
-def updateTaskStatus(task: Task.Task):
-    Tasks.updateTaskStatus(task)
+def updateTaskStatus(taskId:int,status:str,currentUser:CurrentUser):
+    Mtask=Tasks.getTaskById(taskId)
+    if currentUser!="admin":
+        if status=="returnedForRepair" or status=="completed" or Mtask.taskOwnerId!=currentUser.id:
+            return AccessError
+    Tasks.updateTaskStatus(taskId,status)
 
 
-def updateTaskOnerId(task: Task.Task):
-    Tasks.updateTaskOnerId(task)
+def updateTaskOwnerId(taskId:int,taskOwnerId:int,currentUser:CurrentUser):
+    if currentUser.permit!="admin":
+        if currentUser.id!=taskOwnerId:
+            return AccessError
+    Tasks.updateTaskOwnerId(taskId,taskOwnerId)
 
 
 def deleteTask(task: Task.Task):

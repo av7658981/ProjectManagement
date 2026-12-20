@@ -40,3 +40,5 @@ per={
         {"path":"/report/","method":"ALL"},
         {"path":"/users/exist","method":"ALL"}
     ] }
+
+NumberPermit={"admin":1,"developer":2,"viewer":3}
