@@ -3,7 +3,7 @@ import jwt
 from jwt import ExpiredSignatureError, InvalidSignatureError, InvalidTokenError
 from Service.UsersService import getUserById
 from Models.CurrenrUser import CurrentUser
-from Models.MyError import AccessError,ConnectionError
+from Models.MyError import AccessError,AuthenticationError
 from environment import ALGORITHM, SECRET_KEY, NumberPermit
 
 
@@ -15,11 +15,11 @@ async def authority(request:Request,call_next):
     token=request.cookies.get('Authorization')
     if not token:
          Response(status_code=403, content='please connect')
-         raise ConnectionError
+         raise AuthenticationError
     user_id=verify_token(token)
     if user_id=='Invalid token' or user_id=='Token expired' or user_id=='Bad signature':
         Response(status_code=403, content='Please try connect again')
-        raise ConnectionError
+        raise AuthenticationError
     response = await call_next(request)
     return response
 

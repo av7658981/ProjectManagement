@@ -1,17 +1,9 @@
 from Models.Task import Task
 from environment import conn_str
 import pyodbc
+from Repository.DBErrorHandling import ErrorHandling
 
-tasks=[]
-with pyodbc.connect(conn_str) as conn:
-    with conn.cursor() as cursor:
-        cursor.execute("SELECT * FROM Tasks")
-        for row in cursor.fetchall():
-            tasks.append(Task(id=row.Id,title=row.title,projectId=row.projectId,taskOwnerId=row.taskOwnerId,description=row.description,status=row.status,priority=row.priority,creationDate=row.creationDate,deadLine=row.deadLine))
-cursor.close()
-conn.close()
-
-
+@ErrorHandling
 def getTasksByTitle(title):
     tasks = []
     with pyodbc.connect(conn_str) as conn:
@@ -21,11 +13,10 @@ def getTasksByTitle(title):
                 tasks.append(Task(id=row.Id, title=row.title, projectId=row.projectId, taskOwnerId=row.taskOwnerId,
                                   description=row.description, status=row.status, priority=row.priority,
                                   creationDate=row.creationDate, deadLine=row.deadLine))
-    cursor.close()
-    conn.close()
     return tasks
 
 
+@ErrorHandling
 def getTasksByStatus(status):
     tasks = []
     with pyodbc.connect(conn_str) as conn:
@@ -35,11 +26,10 @@ def getTasksByStatus(status):
                 tasks.append(Task(id=row.Id, title=row.title, projectId=row.projectId, taskOwnerId=row.taskOwnerId,
                                   description=row.description, status=row.status, priority=row.priority,
                                   creationDate=row.creationDate, deadLine=row.deadLine))
-    cursor.close()
-    conn.close()
     return tasks
 
 
+@ErrorHandling
 def getTasksByPriority(priority):
     tasks = []
     with pyodbc.connect(conn_str) as conn:
@@ -49,11 +39,10 @@ def getTasksByPriority(priority):
                 tasks.append(Task(id=row.Id, title=row.title, projectId=row.projectId, taskOwnerId=row.taskOwnerId,
                                   description=row.description, status=row.status, priority=row.priority,
                                   creationDate=row.creationDate, deadLine=row.deadLine))
-    cursor.close()
-    conn.close()
     return tasks
 
 
+@ErrorHandling
 def getTasksByTaskOwnerId(taskOwnerId):
     tasks = []
     with pyodbc.connect(conn_str) as conn:
@@ -63,10 +52,10 @@ def getTasksByTaskOwnerId(taskOwnerId):
                 tasks.append(Task(id=row.Id, title=row.title, projectId=row.projectId, taskOwnerId=row.taskOwnerId,
                                   description=row.description, status=row.status, priority=row.priority,
                                   creationDate=row.creationDate, deadLine=row.deadLine))
-    cursor.close()
-    conn.close()
     return tasks
 
+
+@ErrorHandling
 def getTasksByProjectId(projectId):
     tasks = []
     with pyodbc.connect(conn_str) as conn:
@@ -76,10 +65,10 @@ def getTasksByProjectId(projectId):
                 tasks.append(Task(id=row.Id, title=row.title, projectId=row.projectId, taskOwnerId=row.taskOwnerId,
                                   description=row.description, status=row.status, priority=row.priority,
                                   creationDate=row.creationDate, deadLine=row.deadLine))
-    cursor.close()
-    conn.close()
     return tasks
 
+
+@ErrorHandling
 def getTasksByDeadLine(deadLine):
     tasks = []
     with pyodbc.connect(conn_str) as conn:
@@ -89,11 +78,10 @@ def getTasksByDeadLine(deadLine):
                 tasks.append(Task(id=row.Id, title=row.title, projectId=row.projectId, taskOwnerId=row.taskOwnerId,
                                   description=row.description, status=row.status, priority=row.priority,
                                   creationDate=row.creationDate, deadLine=row.deadLine))
-    cursor.close()
-    conn.close()
     return tasks
 
 
+@ErrorHandling
 def getTasksSorting(p,kind):
     if  kind!="ASC" and kind!="asc" and kind!="DESC" and kind!="desc":
         return []
@@ -108,6 +96,4 @@ def getTasksSorting(p,kind):
                 tasks.append(Task(id=row.Id, title=row.title, projectId=row.projectId, taskOwnerId=row.taskOwnerId,
                                   description=row.description, status=row.status, priority=row.priority,
                                   creationDate=row.creationDate, deadLine=row.deadLine))
-    cursor.close()
-    conn.close()
     return tasks

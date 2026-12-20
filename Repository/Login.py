@@ -7,11 +7,14 @@ from datetime import timedelta, datetime
 import jwt
 import logging
 from DTOs.ModelIn.UserIn import UserIn,UserInConnection
-
+from Models.MyError import AuthenticationError
+from Repository.DBErrorHandling import ErrorHandling
 
 logging.basicConfig(filename='Error.logging', level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+
+@ErrorHandling
 def login(response:Response,user:UserInConnection):
     correntUser=None
     with pyodbc.connect(conn_str) as conn:
@@ -20,11 +23,8 @@ def login(response:Response,user:UserInConnection):
             for row in cursor.fetchall():
                 correntUser = (User(id=row.Id, name=row.name, username=row.username, password=row.password, permit=row.permit))
             if correntUser == None:
-                response.status_code = 403
-                logger.info("Loging failed")
-                return {"message": "Loging failed"}
-    cursor.close()
-    conn.close()
+                logger.warning("Login failed: unknown username")
+                raise AuthenticationError("Incorrect username or password")
     if bcrypt.checkpw(user.password.encode('utf-8'), correntUser.password.encode('utf-8')):
         user_data = {'id': correntUser.id ,"permit":correntUser.permit}
         expire_delta = timedelta(minutes=60)
@@ -36,7 +36,7 @@ def login(response:Response,user:UserInConnection):
         response.status_code = 403
         return {"message": "Incorrect password"}
 
-
+@ErrorHandling
 def create_token(data:dict,expires_delta:timedelta=None):
     to_encode=data.copy()
     if expires_delta:

@@ -5,8 +5,12 @@ from API import NotesAPI , ProjectsAPI,UsersAPI,TasksAPI,ReportAPI
 # from Models import Note, User, Task, Project
 from API.Middlewares.Authority import authority
 from API.Middlewares.Logging import logging
+from API.RegisterErrorHandlers import RegisterErrorHandlers
+
 
 myServer=FastAPI()
+
+RegisterErrorHandlers(myServer)
 
 myServer.middleware("http")(authority)
 myServer.middleware("http")(logging)

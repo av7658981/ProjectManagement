@@ -1,3 +1,10 @@
 
+#Environment variables
 
-#pip freeze > requirements.txt
+conn_str
+
+SECRET_KEY
+
+ALGORITHM
+
+NumberPermit

@@ -1,10 +1,11 @@
+from fastapi import Response
 from Models import User
 from Models.CurrenrUser import CurrentUser
-from Models.MyError import AccessError, DataError
-from Repository import Users,Login
-from fastapi import Response
+from Models.MyError import AccessError, ConflictError
+from Repository import Users,Login,GetCertainTask
 from Mapper.UserMapper import to_out,to_out_list
 from DTOs.ModelIn.UserIn import UserIn,UserInConnection
+from Service.ErrorHandling import require_user
 import bcrypt
 
 
@@ -23,29 +24,32 @@ def login(response:Response,user:UserInConnection):
 
 
 def getUserById(id:int,currentUser=None):
-    if currentUser!=None and currentUser.permit!="admin":
+    if currentUser is not None and currentUser.permit!="admin":
         if currentUser.id!=id:
-            raise AccessError
-    return to_out(Users.getUserById(id))
+            raise AccessError("You can only view your own details")
+    return to_out(require_user(id))
 
 
 def insertUser(user: UserIn):
     if existUser(user.username):
-        return DataError
+        raise ConflictError("Username already exists")
     user.password = bcrypt.hashpw(user.password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
     Users.insertUser(user)
 
 def updateUser(user: User.User,currentUser:CurrentUser):
     if currentUser.permit!="admin":
         if currentUser.id!=user.id or currentUser.permit!=user.permit:
-            raise AccessError
+            raise AccessError("You can only update your own details")
     Muser = Users.getUserById(user.id)
     if existUser(Muser.username):
-        return DataError
+        raise ConflictError("Username already exists")
+    user.password = bcrypt.hashpw(user.password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
     Users.updateUser(user)
 
 
 def deleteUser(user: User.User):
+    if GetCertainTask.getTasksByTaskOwnerId(user.id):
+        raise ConflictError("Cannot delete a user who still owns tasks")
     Users.deleteUser(user)
 
 

@@ -19,13 +19,13 @@ def getNoteById(id:int,currentUser=Depends(autho(3))):
 
 @router.post("/notes")
 def insertNote(note:NoteIn,currentUser=Depends(autho(2))):
-    NotesService.insertNote(note)
+    NotesService.insertNote(note,currentUser)
     return {"message": "Note inserted successfully"}
 
 
 @router.put("/notes")
-def updateNote(note: Note.Note,currentUser=Depends(autho(1))):
-    NotesService.updateNote(note)
+def updateNote(note: Note.Note,currentUser=Depends(autho(2))):
+    NotesService.updateNote(note,currentUser)
     return {"message": "Note updated successfully"}
 
 @router.delete("/notes")
