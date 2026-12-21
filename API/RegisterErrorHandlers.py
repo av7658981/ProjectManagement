@@ -18,15 +18,13 @@ def error_payload(status_code: int, code: str, message: str, details: Any = None
     return JSONResponse(status_code=status_code, content=body)
 
 
-def app_error_response(exc: AppError) -> JSONResponse:
-    """Also usable from middleware, where exception handlers do not apply."""
+def app_error_response(exc: AppError) -> JSONResponse:#Middleware Error Handling
     return error_payload(exc.status_code, exc.error_code, exc.message, exc.details)
 
 
-def RegisterErrorHandlers(app: FastAPI) -> None:
+def RegisterErrorHandlers(app: FastAPI) -> None:# My Error Handling
     @app.exception_handler(AppError)
     async def handle_app_error(request: Request, exc: AppError):
-        # 5xx: our / infrastructure problem -> log with traceback; 4xx: caller's problem -> warning
         if exc.status_code >= 500:
             logger.error("%s %s -> %s: %s", request.method, request.url.path,
                          exc.error_code, exc.message, exc_info=exc)
@@ -35,7 +33,7 @@ def RegisterErrorHandlers(app: FastAPI) -> None:
                            exc.error_code, exc.message)
         return app_error_response(exc)
 
-    @app.exception_handler(RequestValidationError)
+    @app.exception_handler(RequestValidationError)# Pydantic Error Handling
     async def handle_validation_error(request: Request, exc: RequestValidationError):
         details = [
             {"field": ".".join(str(p) for p in e["loc"]), "problem": e["msg"]}
@@ -44,12 +42,11 @@ def RegisterErrorHandlers(app: FastAPI) -> None:
         logger.warning("%s %s -> validation_error: %s", request.method, request.url.path, details)
         return error_payload(422, "validation_error", "Request validation failed", details)
 
-    @app.exception_handler(StarletteHTTPException)
+    @app.exception_handler(StarletteHTTPException)# Http Error Handling
     async def handle_http_exception(request: Request, exc: StarletteHTTPException):
         return error_payload(exc.status_code, "http_error", str(exc.detail))
 
-    @app.exception_handler(Exception)
+    @app.exception_handler(Exception)#The safety net for everything that isn't grasped
     async def handle_unexpected(request: Request, exc: Exception):
         logger.exception("Unhandled error on %s %s", request.method, request.url.path)
-        # never leak internals to the client
         return error_payload(500, "internal_error", "Internal server error")
