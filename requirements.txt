@@ -1,10 +1,9 @@
-
-#Environment variables
-
-conn_str
-
-SECRET_KEY
-
-ALGORITHM
-
-NumberPermit
+fastapi
+uvicorn
+pydantic
+pyjwt
+bcrypt
+pyodbc
+pytest
+httpx
+matplotlib
