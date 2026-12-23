@@ -14,7 +14,7 @@ async def logging(request:Request,call_next):
         response = await  call_next(request)
     except Exception:
         end = (time.perf_counter() - start) * 1000
-        logger.exception("%s %s crashed after %.0fms", request.method, request.url.path, elapsed)
+        logger.exception("%s %s crashed after %.0fms", request.method, request.url.path, end)
         raise
     end=(time.perf_counter() - start) * 1000
     user = getattr(request.state, "user", None)

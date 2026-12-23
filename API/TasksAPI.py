@@ -54,31 +54,31 @@ def getTasksSorting(p:str,kind:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksSorting(p,kind)
 
 
-@router.get("/tasks/{deadLine}")
+@router.get("/tasks/ByDeadLine/{deadLine}")
 def getTasksByDeadLine(deadLine:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByDeadLine(deadLine)
 
 
-@router.get("/tasks/{projectId}")
+@router.get("/tasks/ByProjectId/{projectId}")
 def getTasksByProjectId(projectId:int,currentUser=Depends(autho(3))):
     return TasksService.getTasksByProjectId(projectId)
 
 
-@router.get("/tasks/{ownerId}")
+@router.get("/tasks/ByTaskOwnerId/{ownerId}")
 def getTasksByTaskOwnerId(ownerId:int,currentUser=Depends(autho(3))):
     return TasksService.getTasksByTaskOwnerId(ownerId)
 
 
-@router.get("/tasks/{priority}")
+@router.get("/tasks/ByPriority/{priority}")
 def getTasksByPriority(priority:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByPriority(priority)
 
 
-@router.get("/tasks/{title}")
+@router.get("/tasks/ByTitle/{title}")
 def getTasksByTitle(title:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByTitle(title)
 
 
-@router.get("/tasks/{status}")
+@router.get("/tasks/yStatus/{status}")
 def getTasksByStatus(status:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByStatus(status)

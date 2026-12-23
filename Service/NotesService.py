@@ -32,7 +32,8 @@ def updateNote(note: Note.Note,currentUser: CurrentUser):
 
 
 def deleteNote(note: Note.Note,currentUser:CurrentUser):
-    if currentUser.permit!="admin":
-       if require_task(note.taskId).taskOwnerId != currentUser.id:
+    existing = require_note(note.id)
+    if currentUser.permit != "admin":
+        if require_task(existing.taskId).taskOwnerId != currentUser.id:
             raise AccessError("Only the task owner can delete its notes")
-    Notes.deleteNote(note)
+    Notes.deleteNote(existing)

@@ -43,6 +43,6 @@ def create_token(data:dict,expires_delta:timedelta=None):
         expire=datetime.utcnow()+expires_delta
     else:
         expire=datetime.utcnow()+timedelta(minutes=30)
-    to_encode.update({'expire':expire.isoformat()})
+    to_encode.update({'exp':expire.isoformat()})
     encoded_jwt=jwt.encode(to_encode,SECRET_KEY,algorithm=ALGORITHM)
     return encoded_jwt

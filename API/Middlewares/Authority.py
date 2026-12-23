@@ -12,9 +12,9 @@ def verify_token(token):
     try:
         return  jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
     except ExpiredSignatureError:
-        raise AuthenticationError("Session expired, please log in again")
+        return app_error_response(AuthenticationError("Session expired, please log in again"))
     except InvalidTokenError:  # bad signature, malformed token, ...
-        raise AuthenticationError("Invalid token, please log in again")
+        return app_error_response(AuthenticationError("Invalid token, please log in again"))
 
 
 async def authority(request:Request,call_next):
@@ -23,7 +23,7 @@ async def authority(request:Request,call_next):
         token=request.cookies.get('Authorization')
         if not token:
              Response(status_code=403, content='please connect')
-             raise AuthenticationError
+             return app_error_response(AuthenticationError())
         try:
             request.state.user = verify_token(token)
         except AppError as e:

@@ -40,8 +40,8 @@ def updateUser(user: User.User,currentUser:CurrentUser):
     if currentUser.permit!="admin":
         if currentUser.id!=user.id or currentUser.permit!=user.permit:
             raise AccessError("You can only update your own details")
-    Muser = Users.getUserById(user.id)
-    if existUser(Muser.username):
+    Muser = require_user(user.id)
+    if user.username != Muser.username and existUser(user.username):
         raise ConflictError("Username already exists")
     user.password = bcrypt.hashpw(user.password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
     Users.updateUser(user)

@@ -42,7 +42,7 @@ def updateTaskStatus(taskId:int,status:str,currentUser:CurrentUser):
             raise AccessError("Only an admin can set this status")
         if task.taskOwnerId != currentUser.id:
             raise AccessError("Only the task owner can change its status")
-        Tasks.updateTaskStatus(taskId, status)
+    Tasks.updateTaskStatus(taskId, status)
 
 
 def updateTaskOwnerId(taskId:int,taskOwnerId:int,currentUser:CurrentUser):
