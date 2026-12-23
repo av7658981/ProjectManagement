@@ -10,11 +10,11 @@ from API.RegisterErrorHandlers import app_error_response
 
 def verify_token(token):
     try:
-        return  jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
     except ExpiredSignatureError:
-        return app_error_response(AuthenticationError("Session expired, please log in again"))
+        raise AuthenticationError("Session expired, please log in again")
     except InvalidTokenError:
-        return app_error_response(AuthenticationError("Invalid token, please log in again"))
+        raise AuthenticationError("Invalid token, please log in again")
 
 
 async def authority(request:Request,call_next):
