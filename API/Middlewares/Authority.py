@@ -13,7 +13,7 @@ def verify_token(token):
         return  jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
     except ExpiredSignatureError:
         return app_error_response(AuthenticationError("Session expired, please log in again"))
-    except InvalidTokenError:  # bad signature, malformed token, ...
+    except InvalidTokenError:
         return app_error_response(AuthenticationError("Invalid token, please log in again"))
 
 

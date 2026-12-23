@@ -79,6 +79,6 @@ def getTasksByTitle(title:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByTitle(title)
 
 
-@router.get("/tasks/yStatus/{status}")
+@router.get("/tasks/ByStatus/{status}")
 def getTasksByStatus(status:str,currentUser=Depends(autho(3))):
     return TasksService.getTasksByStatus(status)
